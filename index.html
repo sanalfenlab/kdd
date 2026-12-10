@@ -1,0 +1,178 @@
+<html>
+<head>
+<title>Kısa Devre Deneyi</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+
+<script>
+function intro()
+{
+imgintro="url(image0.png)"
+infintro="Bu deney, elektrik devrelerinde kısa devre durumunu göstermeyi<br>amaçlamaktadır. Kısa devre, elektrik devrelerinde elektrik akımının en büyük<br>bölümünün en düşük dirençli koldan geçme durumudur. Şimdi,<br><b>Deney Düzeneği</b> butonuna tıklayarak devre elemanlarını inceleyiniz."
+document.getElementById("images").style.background=imgintro
+document.getElementById("inf").innerHTML=infintro
+document.getElementById("num").innerHTML=0
+document.getElementById("num1").innerHTML=0
+document.getElementById("num10").innerHTML=0
+document.getElementById("num100").innerHTML=0
+document.getElementById("num1000").innerHTML=0
+}
+
+function sett()
+{
+imgset="url(imagesetup.png)"
+infset="Bu deneyde kullanılan elektrik devresi; bir pil, iki anahtar, üç ampul ve<br>bir dizi bağlantı kablosu ile şekildeki gibi kurulmuştur. Şimdi,<br> <b>Deneyin Yapılışı</b> butonuna tıklayınız."
+document.getElementById("images").style.background=imgset
+document.getElementById("inf").innerHTML=infset
+document.getElementById("num").innerHTML=0
+document.getElementById("num1").innerHTML=0
+document.getElementById("num10").innerHTML=0
+document.getElementById("num100").innerHTML=0
+document.getElementById("num1000").innerHTML=0
+}
+
+function fnum1inc()
+{
+cnt1=document.getElementById("num1").innerHTML
+varnum1=parseFloat(cnt1)+1
+if (varnum1>1){
+varnum1=1
+}
+varnum10=document.getElementById("num10").innerHTML
+varnum100=document.getElementById("num100").innerHTML
+varnum1000=document.getElementById("num1000").innerHTML
+varnum=parseFloat(varnum1)+parseFloat(varnum10)+parseFloat(varnum100)+parseFloat(varnum1000)
+varimg="url(image"+varnum+".png)"
+infnum1inc="1 numaralı anahtarı kapattınız. Ampulleri gözlemleyiniz."
+document.getElementById("num1").innerHTML=varnum1
+document.getElementById("num").innerHTML=varnum
+document.getElementById("images").style.background=varimg
+document.getElementById("inf").innerHTML=infnum1inc
+}
+
+function fnum1dec()
+{
+cnt1=document.getElementById("num1").innerHTML
+varnum1=parseFloat(cnt1)-1
+if (varnum1<0){
+varnum1=0
+}
+varnum10=document.getElementById("num10").innerHTML
+varnum100=document.getElementById("num100").innerHTML
+varnum1000=document.getElementById("num1000").innerHTML
+varnum=parseFloat(varnum1)+parseFloat(varnum10)+parseFloat(varnum100)+parseFloat(varnum1000)
+varimg="url(image"+varnum+".png)"
+infnum1dec="1 numaralı anahtarı açtınız. Ampulleri gözlemleyiniz."
+document.getElementById("num1").innerHTML=varnum1
+document.getElementById("num").innerHTML=varnum
+document.getElementById("images").style.background=varimg
+document.getElementById("inf").innerHTML=infnum1dec
+}
+
+function fnum10inc()
+{
+cnt10=document.getElementById("num10").innerHTML
+varnum10=parseFloat(cnt10)+10
+if (varnum10>10){
+varnum10=10
+}
+varnum1=document.getElementById("num1").innerHTML
+varnum100=document.getElementById("num100").innerHTML
+varnum1000=document.getElementById("num1000").innerHTML
+varnum=parseFloat(varnum1)+parseFloat(varnum10)+parseFloat(varnum100)+parseFloat(varnum1000)
+varimg="url(image"+varnum+".png)"
+infnum10inc="2 numaralı anahtarı kapattınız. Ampulleri gözlemleyiniz."
+document.getElementById("num10").innerHTML=varnum10
+document.getElementById("num").innerHTML=varnum
+document.getElementById("images").style.background=varimg
+document.getElementById("inf").innerHTML=infnum10inc
+}
+
+function fnum10dec()
+{
+cnt10=document.getElementById("num10").innerHTML
+varnum10=parseFloat(cnt10)-10
+if (varnum10<0){
+varnum10=0
+}
+varnum1=document.getElementById("num1").innerHTML
+varnum100=document.getElementById("num100").innerHTML
+varnum1000=document.getElementById("num1000").innerHTML
+varnum=parseFloat(varnum1)+parseFloat(varnum10)+parseFloat(varnum100)+parseFloat(varnum1000)
+varimg="url(image"+varnum+".png)"
+infnum10dec="2 numaralı anahtarı açtınız. Ampulleri gözlemleyiniz."
+document.getElementById("num10").innerHTML=varnum10
+document.getElementById("num").innerHTML=varnum
+document.getElementById("images").style.background=varimg
+document.getElementById("inf").innerHTML=infnum10dec
+}
+
+function proc()
+{
+explimg="url(image0.png)"
+explinf="Anahtarları kapatıp açarak ampullerin yanma ve sönme durumlarını inceleyiniz.<br> Düzenek üzerinde yeterince çalıştıktan sonra <b>Sonuç</b> butonuna tıklayınız."
+document.getElementById("images").style.background=explimg
+document.getElementById("inf").innerHTML=explinf
+document.getElementById("num").innerHTML=11
+}
+
+function expl()
+{
+explimg="url(imageexpl.png)"
+explinf="Anahtar 1 kapatıldığında tüm ampuller yanar, çünkü elektrik akımı tüm<br>kollara eşit biçimde dağılır. Anahtar 2 de kapatılırsa elektrik akımının hemen<br>hemen tamamı şekildeki kırmızı renkli yolu takip ederek yalnızca Ampul 3'ü<br>yakar. Bu deneyi yeterince incelediyseniz <b>Sanal Deney Kullanılabilirlik Ölçeği</b> için <a href='https://forms.gle/5buE7HTY4Msn47WQ6'>tıklayınız</a>."
+document.getElementById("images").style.background=explimg
+document.getElementById("inf").innerHTML=explinf
+document.getElementById("num").innerHTML=11
+}
+
+</script>
+</head>
+<body>
+<table id="title" border="0" width="631">
+<tr>
+<td><center>
+<font face="arial">
+<font size="5"><b>KISA DEVRE DENEYi</b></font></center>
+</td>
+</tr>
+</table>
+<table id="images" border="0" width="631" height="470" background="image0.png">
+<tr>
+<td>
+<button id="bnum1inc" style="background-color:lightgreen;width:55px;height:33px;position:absolute;top:327;left:68" onclick="fnum1inc()"><b>Kapat</b></button><br>
+<button id="bnum1dec" style="background-color:lightgreen;width:55px;height:33px;position:absolute;top:397;left:68" onclick="fnum1dec()"><b>Aç</b></button><br>
+<button id="bnum10inc" style="background-color:pink;width:55px;height:33px;position:absolute;top:170;left:330" onclick="fnum10inc()"><b>Kapat</b></button><br>
+<button id="bnum10dec" style="background-color:pink;width:55px;height:33px;position:absolute;top:240;left:330" onclick="fnum10dec()"><b>Aç</b></button><br>
+</td>
+</tr>
+</table>
+<table>
+<tr>
+<td>
+<button id="intr" style="background-color:lightgrey;width:140px;height:33px" onclick="intro()"><b>Deneyin Amacı</b></button>
+<button id="setting" style="background-color:lightgrey;width:140px;height:33px" onclick="sett()"><b>Deney Düzeneği</b></button>
+<button id="procedure" style="background-color:lightgrey;width:140px;height:33px" onclick="proc()"><b>Deneyin Yapılışı</b></button>
+<button id="bexp" style="background-color:lightgrey;width:140px;height:33px" onclick="expl()"><b>Sonuç</b></button>
+</td>
+</tr>
+</table>
+<table><tr>
+<td><font face="arial"><p id="inf">Bu deney, elektrik devrelerinde kısa devre durumunu göstermeyi<br>amaçlamaktadır. Kısa devre, elektrik devrelerinde elektrik akımının en büyük<br>bölümünün en düşük dirençli koldan geçme durumudur. Şimdi,<br><b>Deney Düzeneği</b> butonuna tıklayarak devre elemanlarını inceleyiniz.</p></font>
+</td>
+</tr>
+</table><br>
+
+
+<font color="white"><p id="num1">0</p></font>
+<font color="white"><p id="num10">0</p></font>
+<font color="white"><p id="num100">0</p></font>
+<font color="white"><p id="num1000">0</p></font>
+<font color="white"><p id="num">0</p></font>
+<img src="image0.png" width="2">
+<img src="image1.png" width="2">
+<img src="image10.png" width="2">
+<img src="image11.png" width="2">
+<img src="imagesetup.png" width="2">
+<img src="imageexpl.png" width="2">
+</font>
+</body>
+</html>
